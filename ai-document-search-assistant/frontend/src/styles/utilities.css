@@ -1,0 +1,24 @@
+.container{
+    width:min(1200px,92%);
+    margin-inline:auto;
+}
+
+.page{
+    padding:2rem 0;
+}
+
+.section{
+    margin:5rem 0;
+}
+
+.text-center{
+    text-align:center;
+}
+
+.shadow{
+    box-shadow:var(--shadow-md);
+}
+
+.rounded{
+    border-radius:var(--radius-lg);
+}

@@ -16,9 +16,14 @@ class AnalyticsService:
 
         average_response_time = (
             db.query(
-                func.avg(
-                    SearchHistory.response_time_ms,
-                )
+                func.avg(SearchHistory.response_time_ms)
+            ).scalar()
+            or 0
+        )
+
+        average_results = (
+            db.query(
+                func.avg(SearchHistory.results_count)
             ).scalar()
             or 0
         )
@@ -26,21 +31,23 @@ class AnalyticsService:
         search_types = (
             db.query(
                 SearchHistory.search_type,
-                func.count(SearchHistory.id),
+                func.count(SearchHistory.id).label("count"),
             )
-            .group_by(
-                SearchHistory.search_type
-            )
+            .group_by(SearchHistory.search_type)
             .all()
         )
 
         recent_queries = (
             db.query(SearchHistory.query)
-            .order_by(
-                SearchHistory.searched_at.desc()
-            )
+            .order_by(SearchHistory.searched_at.desc())
             .limit(10)
             .all()
+        )
+
+        most_used_search = (
+            max(search_types, key=lambda x: x[1])[0]
+            if search_types
+            else "N/A"
         )
 
         return {
@@ -50,6 +57,11 @@ class AnalyticsService:
                 average_response_time,
                 2,
             ),
+            "average_results": round(
+                average_results,
+                2,
+            ),
+            "most_used_search": most_used_search,
             "search_types": [
                 {
                     "search_type": row[0],

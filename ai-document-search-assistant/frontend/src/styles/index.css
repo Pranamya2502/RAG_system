@@ -1,0 +1,56 @@
+@import "@fontsource/manrope";
+
+@import "./variables.css";
+@import "./utilities.css";
+@import "./animations.css";
+@import "./search.css";
+@import "./upload.css";
+
+@import "tailwindcss";
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:"Manrope",sans-serif;
+    background:var(--color-background);
+    color:var(--color-text);
+    min-height:100vh;
+}
+
+button{
+
+    cursor:pointer;
+    border:none;
+    font-family:inherit;
+}
+
+input{
+
+    font-family:inherit;
+
+}
+
+a{
+
+    text-decoration:none;
+    color:inherit;
+
+}
+
+img{
+
+    display:block;
+    max-width:100%;
+
+}
