@@ -1,27 +1,27 @@
 # RAG_system
 THIS IS NLP BASED HYBRID RAG SYSTEM 
 
-# 📚 KnowFlow - AI Powered Document Search Assistant
+# KnowFlow - AI Powered Document Search Assistant
 
 > An AI-powered Retrieval-Augmented Generation (RAG) system that enables users to upload documents, perform intelligent searches using Hybrid Retrieval (TF-IDF + Semantic Search), and receive context-aware AI-generated answers.
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 KnowFlow is a full-stack AI document search assistant built using **FastAPI**, **React**, **SQLite**, **Sentence Transformers**, and **FLAN-T5**.
 
 The system allows users to:
 
-- 📄 Upload PDF, DOCX, and TXT documents
-- 🔍 Perform Keyword, Semantic, and Hybrid Search
-- 🤖 Generate AI-powered answers using Retrieval-Augmented Generation (RAG)
-- 📊 View Analytics Dashboard
-- ⚡ Retrieve answers with optimized hybrid ranking
+-  Upload PDF, DOCX, and TXT documents
+-  Perform Keyword, Semantic, and Hybrid Search
+-  Generate AI-powered answers using Retrieval-Augmented Generation (RAG)
+-  View Analytics Dashboard
+-  Retrieve answers with optimized hybrid ranking
 
 ---
 
-# 🏗️ Project Architecture
+#  Project Architecture
 
 ```
                    User
@@ -57,9 +57,9 @@ The system allows users to:
 
 ---
 
-# ✨ Features
+# Features
 
-## 📂 Document Management
+##  Document Management
 
 - Upload PDF
 - Upload DOCX
@@ -70,7 +70,7 @@ The system allows users to:
 
 ---
 
-## 🔍 Search Modes
+##  Search Modes
 
 ### TF-IDF Search
 
@@ -97,7 +97,7 @@ using weighted ranking for better retrieval.
 
 ---
 
-## 🤖 AI Answer Generation
+##  AI Answer Generation
 
 Retrieval-Augmented Generation (RAG)
 
@@ -131,7 +131,7 @@ The system only answers using uploaded documents.
 
 ---
 
-## 📊 Analytics Dashboard
+##  Analytics Dashboard
 
 Displays
 
@@ -145,7 +145,7 @@ Displays
 
 ---
 
-## 🎨 Modern Frontend
+##  Modern Frontend
 
 - Responsive Design
 - Clean Dashboard
@@ -157,7 +157,7 @@ Displays
 
 ---
 
-# 🛠️ Tech Stack
+# Tech Stack
 
 ## Frontend
 
@@ -197,7 +197,7 @@ SQLite
 
 ---
 
-# 📁 Folder Structure
+#  Folder Structure
 
 ```
 KnowFlow/
@@ -229,7 +229,7 @@ KnowFlow/
 
 ---
 
-# ⚙️ Installation
+#  Installation
 
 ## Clone Repository
 
