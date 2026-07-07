@@ -1,0 +1,45 @@
+.search-page{
+    display:flex;
+    flex-direction:column;
+    gap:2rem;
+}
+
+.search-header{
+    text-align:center;
+    margin-bottom:1rem;
+}
+
+.search-header h1{
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:.75rem;
+}
+
+.search-header p{
+    color:var(--color-text-secondary);
+    font-size:1.1rem;
+}
+
+.search-results{
+    display:grid;
+    gap:1.25rem;
+}
+
+.ai-answer{
+    background:white;
+    border-radius:20px;
+    padding:28px;
+    border:1px solid var(--color-border);
+    box-shadow:var(--shadow-md);
+}
+
+.ai-answer h2{
+    margin-bottom:16px;
+    font-size:1.4rem;
+}
+
+.empty-results{
+    text-align:center;
+    padding:3rem;
+    color:var(--color-text-secondary);
+}

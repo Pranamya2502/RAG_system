@@ -20,14 +20,27 @@ class VectorStoreService:
         db: Session,
     ) -> None:
 
-        self.documents = (
+        db_documents = (
             db.query(Document)
             .order_by(Document.id)
             .all()
         )
 
+        # Store plain dictionaries instead of SQLAlchemy objects
+        self.documents = [
+            {
+                "id": document.id,
+                "filename": document.filename,
+                "filetype": document.filetype,
+                "word_count": document.word_count,
+                "content": document.content,
+                "processed_content": document.processed_content,
+            }
+            for document in db_documents
+        ]
+
         corpus = [
-            document.processed_content
+            document["processed_content"]
             for document in self.documents
         ]
 
@@ -41,8 +54,10 @@ class VectorStoreService:
         self.tfidf.fit(corpus)
 
         # Build Semantic Embedding index
-        self.embedding_matrix = self.embedding_service.encode_documents(
-            corpus
+        self.embedding_matrix = (
+            self.embedding_service.encode_documents(
+                corpus
+            )
         )
 
         self.index_built = True
@@ -68,19 +83,22 @@ class VectorStoreService:
         results = []
 
         for index, score in scores:
+
             document = self.documents[index]
+
+            preview = (
+                document["content"][:250] + "..."
+                if len(document["content"]) > 250
+                else document["content"]
+            )
 
             results.append(
                 {
-                    "document_id": document.id,
-                    "filename": document.filename,
-                    "filetype": document.filetype,
-                    "word_count": document.word_count,
-                    "preview": (
-                        document.content[:250] + "..."
-                        if len(document.content) > 250
-                        else document.content
-                    ),
+                    "document_id": document["id"],
+                    "filename": document["filename"],
+                    "filetype": document["filetype"],
+                    "word_count": document["word_count"],
+                    "preview": preview,
                     "score": round(float(score), 4),
                 }
             )
@@ -93,10 +111,15 @@ class VectorStoreService:
         top_k: int = 5,
     ):
 
-        if not self.index_built or self.embedding_matrix is None:
+        if (
+            not self.index_built
+            or self.embedding_matrix is None
+        ):
             return []
 
-        query_embedding = self.embedding_service.encode_query(query)
+        query_embedding = (
+            self.embedding_service.encode_query(query)
+        )
 
         similarities = cosine_similarity(
             [query_embedding],
@@ -112,19 +135,22 @@ class VectorStoreService:
         results = []
 
         for index, score in ranked[:top_k]:
+
             document = self.documents[index]
+
+            preview = (
+                document["content"][:250] + "..."
+                if len(document["content"]) > 250
+                else document["content"]
+            )
 
             results.append(
                 {
-                    "document_id": document.id,
-                    "filename": document.filename,
-                    "filetype": document.filetype,
-                    "word_count": document.word_count,
-                    "preview": (
-                        document.content[:250] + "..."
-                        if len(document.content) > 250
-                        else document.content
-                    ),
+                    "document_id": document["id"],
+                    "filename": document["filename"],
+                    "filetype": document["filetype"],
+                    "word_count": document["word_count"],
+                    "preview": preview,
                     "score": round(float(score), 4),
                 }
             )
